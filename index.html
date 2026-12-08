@@ -125,7 +125,7 @@
             box-shadow: 0 8px 24px rgba(45, 76, 62, 0.08);
             margin-bottom: 50px;
             border: 1px solid var(--border-color);
-            scroll-margin-top: 80px; /* 상단 메뉴바 높이만큼 여백 확보 */
+            scroll-margin-top: 80px;
             transition: transform 0.3s ease;
         }
 
@@ -133,10 +133,35 @@
             transform: translateY(-4px);
         }
 
-        .mountain-img {
+        /* 다중 사진 갤러리 (3장 / 2장) */
+        .photo-gallery,
+        .photo-gallery-2 {
+            display: grid;
+            gap: 12px;
+            padding: 20px 32px 0;
+        }
+
+        .photo-gallery {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .photo-gallery-2 {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .photo-gallery img {
             width: 100%;
-            height: 360px;
+            height: 220px;
             object-fit: cover;
+            border-radius: 10px;
+            display: block;
+        }
+
+        .photo-gallery-2 img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            border-radius: 10px;
             display: block;
         }
 
@@ -208,7 +233,7 @@
         }
 
         .difficulty-hard {
-            background-color: #a44a3f; /* 상급 난이도 포인트 컬러 */
+            background-color: #a44a3f;
         }
 
         .mountain-desc {
@@ -251,10 +276,21 @@
             font-size: 0.9rem;
         }
 
-        /* 모바일 반응형 처리 */
+        /* 모바일 및 태블릿 반응형 처리 */
+        @media (max-width: 700px) {
+            .photo-gallery,
+            .photo-gallery-2 {
+                grid-template-columns: 1fr;
+                padding: 16px 22px 0;
+            }
+            .photo-gallery img,
+            .photo-gallery-2 img {
+                height: 210px;
+            }
+        }
+
         @media (max-width: 600px) {
             .hero h1 { font-size: 1.9rem; }
-            .mountain-img { height: 240px; }
             .card-content { padding: 22px; }
             nav ul { gap: 12px; margin-top: 10px; }
         }
@@ -292,7 +328,10 @@
 
         <!-- 1. 소백산 -->
         <article id="sobaeksan" class="mountain-card">
-            <img src="https://images.unsplash.com/photo-1508193638397-1c4234db14d8?auto=format&fit=crop&w=1200&q=80" alt="가을 단풍이 물든 소백산 능선 풍경" class="mountain-img">
+            <div class="photo-gallery-2">
+                <img src="sobaek-1.jpg" alt="소백산 능선 길과 구름이 어우러진 풍경">
+                <img src="sobaek-2.jpg" alt="소백산 능선에서 바라본 산과 하늘 전망">
+            </div>
             <div class="card-content">
                 <div class="card-header">
                     <h2 class="mountain-title">01. 소백산 (비로봉 1,439m)</h2>
@@ -324,7 +363,11 @@
 
         <!-- 2. 지리산 -->
         <article id="jirisan" class="mountain-card">
-            <img src="https://images.unsplash.com/photo-1454496522488-7a8e488e8606?auto=format&fit=crop&w=1200&q=80" alt="웅장한 능선이 펼쳐진 지리산 풍경" class="mountain-img">
+            <div class="photo-gallery">
+                <img src="jiri-1.jpg" alt="지리산 능선 너머로 떠오르는 여명과 산그리메">
+                <img src="jiri-2.jpg" alt="지리산국립공원 벽소령대피소 표지판">
+                <img src="jiri-3.jpg" alt="지리산 주능선과 깊은 계곡, 구름 풍경">
+            </div>
             <div class="card-content">
                 <div class="card-header">
                     <h2 class="mountain-title">02. 지리산 (천왕봉 1,915m)</h2>
@@ -356,7 +399,10 @@
 
         <!-- 3. 설악산 -->
         <article id="seoraksan" class="mountain-card">
-            <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1200&q=80" alt="웅장한 바위 능선의 설악산 풍경" class="mountain-img">
+            <div class="photo-gallery-2">
+                <img src="seorak-1.jpg" alt="설악산 암릉과 멀리 보이는 동해 바다 전망">
+                <img src="seorak-2.jpg" alt="설악산 대청봉 정상석과 맑은 하늘">
+            </div>
             <div class="card-content">
                 <div class="card-header">
                     <h2 class="mountain-title">03. 설악산 (대청봉 1,708m)</h2>
@@ -388,7 +434,11 @@
 
         <!-- 4. 한라산 -->
         <article id="hallasan" class="mountain-card">
-            <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80" alt="신비로운 분위기의 한라산 풍경" class="mountain-img">
+            <div class="photo-gallery">
+                <img src="halla-1.jpg" alt="한라산 백록담 안내판과 나무 표지목">
+                <img src="halla-2.jpg" alt="한라산 백록담 정상석">
+                <img src="halla-3.jpg" alt="한라산 백록담 분화구와 화구벽 풍경">
+            </div>
             <div class="card-content">
                 <div class="card-header">
                     <h2 class="mountain-title">04. 한라산 (백록담 1,947m)</h2>
@@ -420,7 +470,10 @@
 
         <!-- 5. 덕유산 -->
         <article id="deogyusan" class="mountain-card">
-            <img src="https://images.unsplash.com/photo-1483921020237-2ff51e8e4b22?auto=format&fit=crop&w=1200&q=80" alt="하얀 눈꽃이 피어난 겨울 덕유산 풍경" class="mountain-img">
+            <div class="photo-gallery-2">
+                <img src="deogyu-1.jpg" alt="눈 덮인 덕유산 능선과 산그리메 풍경">
+                <img src="deogyu-2.jpg" alt="겨울 설경이 펼쳐진 덕유산 능선과 정상 일대">
+            </div>
             <div class="card-content">
                 <div class="card-header">
                     <h2 class="mountain-title">05. 덕유산 (향적봉 1,614m)</h2>
