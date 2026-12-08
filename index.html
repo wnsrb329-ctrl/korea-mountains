@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>대한민국 명산 등산 기록 | MY HIKING LOG</title>
+    <style>
+        /* 숲과 자연 테마 컬러 변수 */
+        :root {
+            --bg-main: #f4f6f0;       /* 연한 자연 베이지/아이보리 */
+            --bg-card: #ffffff;       /* 카드 배경 화이트 */
+            --primary-green: #2d4c3e; /* 깊은 숲 짙은 녹색 */
+            --accent-green: #52796f;  /* 싱그러운 나뭇잎 녹색 */
+            --text-dark: #1f2924;     /* 본문 짙은 회녹색 */
+            --text-muted: #5c6b64;    /* 보조 설명 텍스트 */
+            --highlight-bg: #e8efe9;  /* 한 줄 평 박스 배경 */
+            --border-color: #dce4de;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* 상단 내비게이션 바 */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: rgba(45, 76, 62, 0.95);
+            backdrop-filter: blur(8px);
+            padding: 15px 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            color: #ffffff;
+            font-size: 1.25rem;
+            font-weight: 700;
+            text-decoration: none;
+            letter-spacing: 0.5px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 18px;
+        }
+
+        nav a {
+            color: #e0e8e3;
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: #ffffff;
+            text-decoration: underline;
+            text-underline-offset: 5px;
+        }
+
+        /* 히어로(메인 배너) 섹션 */
+        .hero {
+            background: linear-gradient(rgba(28, 48, 39, 0.65), rgba(28, 48, 39, 0.75)),
+                        url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+            color: #ffffff;
+            text-align: center;
+            padding: 100px 20px;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            letter-spacing: -0.5px;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            max-width: 960px;
+            margin: 0 auto;
+            color: #e6ede8;
+            line-height: 1.8;
+        }
+
+        .hero-sub-note {
+            display: inline-block;
+            margin-top: 4px;
+            color: #cfe0d5;
+            font-size: 0.98rem;
+        }
+
+        /* 메인 컨테이너 */
+        main {
+            max-width: 960px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        .intro-summary {
+            text-align: center;
+            margin-bottom: 50px;
+            color: var(--text-muted);
+        }
+
+        /* 산 소개 카드 (스크롤형 섹션) */
+        .mountain-card {
+            background-color: var(--bg-card);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 24px rgba(45, 76, 62, 0.08);
+            margin-bottom: 50px;
+            border: 1px solid var(--border-color);
+            scroll-margin-top: 80px;
+            transition: transform 0.3s ease;
+        }
+
+        .mountain-card:hover {
+            transform: translateY(-4px);
+        }
+
+        /* 다중 사진 갤러리 (3장 / 2장) */
+        .photo-gallery,
+        .photo-gallery-2 {
+            display: grid;
+            gap: 12px;
+            padding: 20px 32px 0;
+        }
+
+        .photo-gallery {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .photo-gallery-2 {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .photo-gallery img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 10px;
+            display: block;
+        }
+
+        .photo-gallery-2 img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            border-radius: 10px;
+            display: block;
+        }
+
+        .card-content {
+            padding: 32px;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--bg-main);
+            padding-bottom: 15px;
+        }
+
+        .mountain-title {
+            font-size: 1.8rem;
+            color: var(--primary-green);
+            font-weight: 800;
+        }
+
+        .mountain-location {
+            font-size: 0.95rem;
+            color: var(--accent-green);
+            font-weight: 600;
+            background-color: var(--highlight-bg);
+            padding: 4px 12px;
+            border-radius: 20px;
+        }
+
+        /* 코스 및 난이도 그리드 */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .info-box {
+            background-color: var(--bg-main);
+            padding: 16px;
+            border-radius: 10px;
+        }
+
+        .info-label {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .info-value {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .difficulty-badge {
+            display: inline-block;
+            padding: 2px 10px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            color: #ffffff;
+            background-color: var(--accent-green);
+        }
+
+        .difficulty-hard {
+            background-color: #a44a3f;
+        }
+
+        .mountain-desc {
+            margin-bottom: 24px;
+            color: var(--text-dark);
+            font-size: 1.02rem;
+        }
+
+        /* 개인적인 한 줄 평 박스 */
+        .personal-review {
+            background-color: var(--highlight-bg);
+            border-left: 5px solid var(--primary-green);
+            padding: 18px 22px;
+            border-radius: 0 10px 10px 0;
+        }
+
+        .review-title {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--primary-green);
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .review-text {
+            font-size: 1.05rem;
+            font-weight: 500;
+            color: #1a2e24;
+        }
+
+        /* 푸터 */
+        footer {
+            background-color: var(--primary-green);
+            color: #d0ddd6;
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 80px;
+            font-size: 0.9rem;
+        }
+
+        /* 모바일 및 태블릿 반응형 처리 */
+        @media (max-width: 700px) {
+            .photo-gallery,
+            .photo-gallery-2 {
+                grid-template-columns: 1fr;
+                padding: 16px 22px 0;
+            }
+            .photo-gallery img,
+            .photo-gallery-2 img {
+                height: 210px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 1.9rem; }
+            .hero p { font-size: 0.98rem; }
+            .card-content { padding: 22px; }
+            nav ul { gap: 12px; margin-top: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 상단 고정 내비게이션 -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">🌲 대한민국 명산 기록</a>
+            <nav>
+                <ul>
+                    <li><a href="#sobaeksan">소백산</a></li>
+                    <li><a href="#jirisan">지리산</a></li>
+                    <li><a href="#seoraksan">설악산</a></li>
+                    <li><a href="#hallasan">한라산</a></li>
+                    <li><a href="#deogyusan">덕유산</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 메인 배너 -->
+    <section class="hero">
+        <h1>발걸음으로 기록한 우리나라의 명산</h1>
+        <p>
+            능선의 바람과 사계절의 풍경을 마주하며 직접 걸었던 대한민국 5대 명산 등산 코스와 생생한 산행 후기를 소개합니다.<br>
+            <span class="hero-sub-note">모든 이미지는 실제 산행 시 촬영한 이미지입니다.</span>
+        </p>
+    </section>
+
+    <!-- 본문 콘텐츠 -->
+    <main>
+        <div class="intro-summary">
+            <p>상단 메뉴에서 원하는 산 이름을 클릭하면 해당 산의 소개 위치로 바로 이동합니다.</p>
+        </div>
+
+        <!-- 1. 소백산 -->
+        <article id="sobaeksan" class="mountain-card">
+            <div class="photo-gallery-2">
+                <img src="sobaek-1.jpg" alt="소백산 능선 길과 구름이 어우러진 풍경">
+                <img src="sobaek-2.jpg" alt="소백산 능선에서 바라본 산과 하늘 전망">
+            </div>
+            <div class="card-content">
+                <div class="card-header">
+                    <h2 class="mountain-title">01. 소백산 (비로봉 1,439m)</h2>
+                    <span class="mountain-location">📍 충북 단양군 · 경북 영주시</span>
+                </div>
+                <div class="info-grid">
+                    <div class="info-box">
+                        <span class="info-label">대표 인기 코스</span>
+                        <span class="info-value">어의곡탐방지원센터 ↔ 비로봉 왕복 (약 10.2km)</span>
+                    </div>
+                    <div class="info-box">
+                        <span class="info-label">평균 소요시간</span>
+                        <span class="info-value">약 4시간 30분 ~ 5시간</span>
+                    </div>
+                    <div class="info-box">
+                        <span class="info-label">산행 난이도</span>
+                        <span class="info-value"><span class="difficulty-badge">중급 (★★☆)</span></span>
+                    </div>
+                </div>
+                <p class="mountain-desc">
+                    산세가 웅장하면서도 능선이 부드럽게 이어져 한국 백두대간의 매력을 느끼기에 가장 좋은 산입니다. 특히 어의곡 코스는 소백산 정상인 비로봉에 가장 빠르게 오를 수 있는 최단 코스로, 능선에 올라서는 순간 탁 트인 초원 지대와 끝없이 펼쳐진 산그리메를 감상할 수 있습니다.
+                </p>
+                <div class="personal-review">
+                    <div class="review-title">✍️ 직접 다녀온 한 줄 평</div>
+                    <p class="review-text">"가을에 다녀왔는데 능선을 따라 물든 단풍이 정말 아름다웠습니다. 탁 트인 시야 덕분에 걷는 내내 눈이 즐거웠던 산행이었습니다."</p>
+                </div>
+            </div>
+        </article>
+
+        <!-- 2. 지리산 -->
+        <article id="jirisan" class="mountain-card">
+            <div class="photo-gallery">
+                <img src="jiri-1.jpg" alt="지리산 능선 너머로 떠오르는 여명과 산그리메">
+                <img src="jiri-2.jpg" alt="지리산국립공원 벽소령대피소 표지판">
+                <img src="jiri-3.jpg" alt="지리산 주능선과 깊은 계곡, 구름 풍경">
+            </div>
+            <div class="card-content">
+                <div class="card-header">
+                    <h2 class="mountain-title">02. 지리산 (천왕봉 1,915m)</h2>
+                    <span class="mountain-location">📍 경남 산청·함양·하동 / 전남 구례 / 전북 남원</span>
+                </div>
+                <div class="info-grid">
+                    <div class="info-box">
+                        <span class="info-label">대표 인기 코스</span>
+                        <span class="info-value">성중종주 (성삼재 ~ 노고단 ~ 세석 ~ 장터목 ~ 천왕봉 ~ 중산리, 약 33.5km)</span>
+                    </div>
+                    <div class="info-box">
+                        <span class="info-label">평균 소요시간</span>
+                        <span class="info-value">당일 종주 기준 약 14~16시간 (1박 2일 추천)</span>
+                    </div>
+                    <div class="info-box">
+                        <span class="info-label">산행 난이도</span>
+                        <span class="info-value"><span class="difficulty-badge difficulty-hard">최상급 (★★★)</span></span>
+                    </div>
+                </div>
+                <p class="mountain-desc">
+                    남한 내륙 최고봉인 천왕봉을 품은 대한민국 국립공원 1호입니다. 수많은 봉우리와 깊은 계곡을 잇는 지리산 주능선 종주는 국내 모든 등산인들의 로망으로 꼽히며, 시시각각 변하는 운해와 천왕봉 일출은 압도적인 감동을 선사합니다.
+                </p>
+                <div class="personal-review">
+                    <div class="review-title">✍️ 직접 다녀온 한 줄 평</div>
+                    <p class="review-text">"성중종주 코스로 완주했는데 체력적으로 정말 힘들었습니다. 특히 새벽 시간대 야간 등산 구간이 시야 확보와 체력 안배 면에서 상당히 어려웠던 기억이 남습니다."</p>
+                </div>
+            </div>
+        </article>
+
+        <!-- 3. 설악산 -->
+        <article id="seoraksan" class="mountain-card">
+            <div class="photo-gallery-2">
+                <img src="seorak-1.jpg" alt="설악산 암릉과 멀리 보이는 동해 바다 전망">
+                <img src="seorak-2.jpg" alt="설악산 대청봉 정상석과 맑은 하늘">
+            </div>
+            <div class="card-content">
+                <div class="card-header">
+                    <h2 class="mountain-title">03. 설악산 (대청봉 1,708m)</h2>
+                    <span class="mountain-location">📍 강원 속초시 · 양양군 · 인제군 · 고성군</span>
+                </div>
+                <div class="info-grid">
+                    <div class="info-box">
+                        <span class="info-label">대표 인기 코스</span>
+                        <span class="info-value">남설악탐방지원센터(오색) ↔ 대청봉 왕복 (약 10km)</span>
+                    </div>
+                    <div class="info-box">
+                        <span class="info-label">평균 소요시간</span>
+                        <span class="info-value">약 6시간 ~ 7시간</span>
+                    </div>
+                    <div class="info-box">
+                        <span class="info-label">산행 난이도</span>
+                        <span class="info-value"><span class="difficulty-badge difficulty-hard">상급 (★★★)</span></span>
+                    </div>
+                </div>
+                <p class="mountain-desc">
+                    기암괴석과 웅장한 암릉미가 돋보이는 대한민국 대표 바위산입니다. 오색 코스는 대청봉 정상에 오르는 가장 짧은 길이지만, 시작부터 정상까지 쉼 없이 고도를 높이는 가파른 돌계단이 이어져 강한 체력과 무릎 보호가 요구됩니다.
+                </p>
+                <div class="personal-review">
+                    <div class="review-title">✍️ 직접 다녀온 한 줄 평</div>
+                    <p class="review-text">"오색코스로 다녀왔는데 초입부터 정상 부근까지 경사가 너무 급해서 정말 많이 힘들었습니다. 짧은 거리지만 결코 만만히 볼 수 없는 코스였습니다."</p>
+                </div>
+            </div>
+        </article>
+
+        <!-- 4. 한라산 -->
+        <article id="hallasan" class="mountain-card">
+            <div class="photo-gallery">
+                <img src="halla-1.jpg" alt="한라산 백록담 안내판과 나무 표지목">
+                <img src="halla-2.jpg" alt="한라산 백록담 정상석">
+                <img src="halla-3.jpg" alt="한라산 백록담 분화구와 화구벽 풍경">
+            </div>
+            <div class="card-content">
+                <div class="card-header">
+                    <h2 class="mountain-title">04. 한라산 (백록담 1,947m)</h2>
+                    <span class="mountain-location">📍 제주특별자치도 제주시 · 서귀포시</span>
+                </div>
+                <div class="info-grid">
+                    <div class="info-box">
+                        <span class="info-label">대표 인기 코스</span>
+                        <span class="info-value">성판악 탐방로 입구 ~ 백록담 정상 ~ 관음사 하산 (약 18.3km)</span>
+                    </div>
+                    <div class="info-box">
+                        <span class="info-label">평균 소요시간</span>
+                        <span class="info-value">약 8시간 ~ 9시간</span>
+                    </div>
+                    <div class="info-box">
+                        <span class="info-label">산행 난이도</span>
+                        <span class="info-value"><span class="difficulty-badge difficulty-hard">상급 (★★★)</span></span>
+                    </div>
+                </div>
+                <p class="mountain-desc">
+                    대한민국 최고봉이자 화산 활동으로 형성된 분화구 '백록담'을 품고 있는 제주도의 상징입니다. 완만한 숲길이 길게 이어지는 성판악 코스로 올라, 웅장한 계곡과 기암절벽이 펼쳐지는 관음사 코스로 하산하는 코스가 가장 인기가 높습니다.
+                </p>
+                <div class="personal-review">
+                    <div class="review-title">✍️ 직접 다녀온 한 줄 평</div>
+                    <p class="review-text">"대한민국에서 가장 높은 곳에 서서 백록담 화구벽을 마주했을 때의 웅장함은 잊을 수 없습니다. 언제 봐도 멋진 뷰입니다."</p>
+                </div>
+            </div>
+        </article>
+
+        <!-- 5. 덕유산 -->
+        <article id="deogyusan" class="mountain-card">
+            <div class="photo-gallery-2">
+                <img src="deogyu-1.jpg" alt="눈 덮인 덕유산 능선과 산그리메 풍경">
+                <img src="deogyu-2.jpg" alt="겨울 설경이 펼쳐진 덕유산 능선과 정상 일대">
+            </div>
+            <div class="card-content">
+                <div class="card-header">
+                    <h2 class="mountain-title">05. 덕유산 (향적봉 1,614m)</h2>
+                    <span class="mountain-location">📍 전북 무주군 · 장수군 / 경남 거창군 · 함양군</span>
+                </div>
+                <div class="info-grid">
+                    <div class="info-box">
+                        <span class="info-label">대표 인기 코스</span>
+                        <span class="info-value">구천동 탐방지원센터 ~ 백련사 ~ 향적봉 (왕복 약 17km) / 곤돌라 연계 코스</span>
+                    </div>
+                    <div class="info-box">
+                        <span class="info-label">평균 소요시간</span>
+                        <span class="info-value">구천동 왕복 약 6시간 (곤돌라 이용 시 정상까지 30분)</span>
+                    </div>
+                    <div class="info-box">
+                        <span class="info-label">산행 난이도</span>
+                        <span class="info-value"><span class="difficulty-badge">초·중급 (★★☆)</span></span>
+                    </div>
+                </div>
+                <p class="mountain-desc">
+                    우리나라 4번째 고봉이지만 능선이 완만하고 구천동 계곡길이나 무주리조트 곤돌라를 연계할 수 있어 접근성이 뛰어납니다. 특히 겨울철이면 주목나무와 구상나무에 피어나는 순백의 상고대(눈꽃) 덕분에 대한민국 최고의 설산 명소로 사랑받습니다.
+                </p>
+                <div class="personal-review">
+                    <div class="review-title">✍️ 직접 다녀온 한 줄 평</div>
+                    <p class="review-text">"겨울에 다녀왔는데 능선 전체를 뒤덮은 눈꽃 산행이 정말 끝내줬습니다. 겨울 산행의 매력을 제대로 느낄 수 있었던 최고의 기억입니다."</p>
+                </div>
+            </div>
+        </article>
+
+    </main>
+
+    <!-- 하단 푸터 -->
+    <footer>
+        <p>© 2026 대한민국 명산 등산 기록 웹페이지</p>
+    </footer>
+
+</body>
+</html>
